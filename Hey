@@ -1,0 +1,354 @@
+-- ==========================================
+-- 1. KHỞI TẠO GUI CHÍNH (PREMIUM UI CYBERPUNK)
+-- ==========================================
+local testGui = Instance.new("ScreenGui")
+testGui.Name = "test"
+testGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+testGui.ResetOnSpawn = false
+
+-- VÒNG TRÒN POV DẠ QUANG
+local PovCircle = Instance.new("Frame")
+PovCircle.Name = "PovCircle"
+PovCircle.Parent = testGui
+PovCircle.BackgroundTransparency = 1 
+PovCircle.Visible = false 
+
+local CircleCorner = Instance.new("UICorner") CircleCorner.CornerRadius = UDim.new(1, 0) CircleCorner.Parent = PovCircle
+local CircleStroke = Instance.new("UIStroke") CircleStroke.Parent = PovCircle CircleStroke.Color = Color3.fromRGB(0, 255, 255) CircleStroke.Thickness = 2 CircleStroke.Transparency = 0.5 
+
+local fovRadius = 120
+PovCircle.Size = UDim2.new(0, fovRadius * 2, 0, fovRadius * 2)
+PovCircle.Position = UDim2.new(0.5, -fovRadius, 0.5, -fovRadius) 
+
+-- ==========================================
+-- 2. KHUNG MENU CHÍNH
+-- ==========================================
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = testGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(18, 18, 24)
+MainFrame.Position = UDim2.new(0.5, -135, 0.5, -150)
+MainFrame.Size = UDim2.new(0, 270, 0, 300) 
+MainFrame.Active = true
+MainFrame.Draggable = true 
+MainFrame.ClipsDescendants = true 
+
+local MainCorner = Instance.new("UICorner") MainCorner.CornerRadius = UDim.new(0, 16) MainCorner.Parent = MainFrame
+local MainFrameStroke = Instance.new("UIStroke") MainFrameStroke.Parent = MainFrame MainFrameStroke.Color = Color3.fromRGB(255, 45, 85) MainFrameStroke.Thickness = 1.5 MainFrameStroke.Transparency = 0.3
+
+-- TIÊU ĐỀ MENU
+local Title = Instance.new("TextLabel")
+Title.Name = "test"
+Title.Parent = MainFrame
+Title.BackgroundColor3 = Color3.fromRGB(28, 28, 36)
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.Font = Enum.Font.GothamBold
+Title.Text = "★ TEST PREMIUM ★"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 13
+
+local TitleCorner = Instance.new("UICorner") TitleCorner.CornerRadius = UDim.new(0, 16) TitleCorner.Parent = Title
+local TitleLine = Instance.new("Frame") TitleLine.Parent = Title TitleLine.BackgroundColor3 = Color3.fromRGB(255, 45, 85) TitleLine.Position = UDim2.new(0, 0, 1, -2) TitleLine.Size = UDim2.new(1, 0, 0, 2) TitleLine.BorderSizePixel = 0
+
+-- NÚT THU GỌN / MỞ RỘNG
+local ToggleView = Instance.new("TextButton")
+ToggleView.Name = "ToggleView"
+ToggleView.Parent = Title
+ToggleView.BackgroundColor3 = Color3.fromRGB(38, 38, 48)
+ToggleView.Position = UDim2.new(1, -35, 0.5, -12)
+ToggleView.Size = UDim2.new(0, 24, 0, 24)
+ToggleView.Text = "−" 
+ToggleView.Font = Enum.Font.GothamBold
+ToggleView.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleView.TextSize = 14
+local tvCorner = Instance.new("UICorner") tvCorner.CornerRadius = UDim.new(0, 6) tvCorner.Parent = ToggleView
+
+-- KHUNG CUỘN CHỨA TÍNH NĂNG
+local Container = Instance.new("ScrollingFrame")
+Container.Name = "Container"
+Container.Parent = MainFrame
+Container.BackgroundTransparency = 1
+Container.Position = UDim2.new(0, 0, 0, 42)
+Container.Size = UDim2.new(1, 0, 1, -42)
+Container.CanvasSize = UDim2.new(0, 0, 0, 470) 
+Container.ScrollBarThickness = 3
+Container.ScrollBarImageColor3 = Color3.fromRGB(255, 45, 85)
+Container.BorderSizePixel = 0
+
+local isCollapsed = false
+ToggleView.MouseButton1Click:Connect(function()
+    isCollapsed = not isCollapsed
+    if isCollapsed then
+        MainFrame:TweenSize(UDim2.new(0, 270, 0, 40), Enum.EasingDirection.Out, Enum.EasingStyle.Quart, 0.25, true)
+        ToggleView.Text = "+"
+    else
+        MainFrame:TweenSize(UDim2.new(0, 270, 0, 300), Enum.EasingDirection.Out, Enum.EasingStyle.Quart, 0.25, true)
+        ToggleView.Text = "−"
+    end
+end)
+
+local function createSubLabel(text, yPos)
+    local label = Instance.new("TextLabel")
+    label.Parent = Container
+    label.BackgroundTransparency = 1
+    label.Position = UDim2.new(0.08, 0, 0, yPos)
+    label.Size = UDim2.new(0, 226, 0, 15)
+    label.Font = Enum.Font.GothamBold
+    label.Text = text:upper()
+    label.TextColor3 = Color3.fromRGB(110, 110, 130)
+    label.TextSize = 9
+    label.TextXAlignment = Enum.TextXAlignment.Left
+end
+
+local function styleButton(btn, isRedDefault)
+    btn.Font = Enum.Font.GothamSemibold btn.TextSize = 12 btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    local btnCorner = Instance.new("UICorner") btnCorner.CornerRadius = UDim.new(0, 8) btnCorner.Parent = btn
+    local btnStroke = Instance.new("UIStroke") btnStroke.Parent = btn btnStroke.Thickness = 1 btnStroke.Transparency = 0.6
+    if isRedDefault then
+        btn.BackgroundColor3 = Color3.fromRGB(36, 24, 30) btnStroke.Color = Color3.fromRGB(255, 50, 50)
+    else
+        btn.BackgroundColor3 = Color3.fromRGB(24, 32, 36) btnStroke.Color = Color3.fromRGB(0, 180, 255)
+    end
+end
+
+local function styleTextBox(box)
+    box.BackgroundColor3 = Color3.fromRGB(26, 26, 34) box.Font = Enum.Font.GothamSemibold box.TextColor3 = Color3.fromRGB(255, 255, 255) box.TextSize = 12
+    local boxCorner = Instance.new("UICorner") boxCorner.CornerRadius = UDim.new(0, 8) boxCorner.Parent = box
+    local boxStroke = Instance.new("UIStroke") boxStroke.Parent = box boxStroke.Color = Color3.fromRGB(50, 50, 65) boxStroke.Thickness = 1
+end
+
+-- TẠO CÁC NÚT TRONG CONTAINER
+createSubLabel("Hệ thống di chuyển", 15)
+local SpeedInput = Instance.new("TextBox")
+SpeedInput.Parent = Container
+SpeedInput.Position = UDim2.new(0.08, 0, 0, 35)
+SpeedInput.Size = UDim2.new(0, 226, 0, 28)
+SpeedInput.Text = "50" styleTextBox(SpeedInput) SpeedInput.TextColor3 = Color3.fromRGB(255, 215, 0)
+
+local FlyButton = Instance.new("TextButton")
+FlyButton.Parent = Container
+FlyButton.Position = UDim2.new(0.08, 0, 0, 70)
+FlyButton.Size = UDim2.new(0, 226, 0, 30)
+FlyButton.Text = "Kích hoạt Bay: OFF" styleButton(FlyButton, true)
+
+local LineStyle = Instance.new("Frame") LineStyle.Parent = Container LineStyle.BackgroundColor3 = Color3.fromRGB(35, 35, 45) LineStyle.Position = UDim2.new(0.05, 0, 0, 115) LineStyle.Size = UDim2.new(0.9, 0, 0, 1) LineStyle.BorderSizePixel = 0
+
+createSubLabel("Hệ thống chiến đấu (Aimbot)", 130)
+local FOVInput = Instance.new("TextBox")
+FOVInput.Parent = Container
+FOVInput.Position = UDim2.new(0.08, 0, 0, 150)
+FOVInput.Size = UDim2.new(0, 226, 0, 28)
+FOVInput.Text = "120" styleTextBox(FOVInput) FOVInput.TextColor3 = Color3.fromRGB(0, 255, 255)
+
+local AimbotButton = Instance.new("TextButton")
+AimbotButton.Parent = Container
+AimbotButton.Position = UDim2.new(0.08, 0, 0, 185)
+AimbotButton.Size = UDim2.new(0, 226, 0, 30)
+AimbotButton.Text = "Aimbot: TẮT" styleButton(AimbotButton, true)
+
+local CheckWallButton = Instance.new("TextButton")
+CheckWallButton.Parent = Container
+CheckWallButton.Position = UDim2.new(0.08, 0, 0, 222)
+CheckWallButton.Size = UDim2.new(0, 226, 0, 30)
+CheckWallButton.Text = "Kiểm tra tường: OFF" styleButton(CheckWallButton, true)
+
+local TargetButton = Instance.new("TextButton")
+TargetButton.Parent = Container
+TargetButton.Position = UDim2.new(0.08, 0, 0, 259)
+TargetButton.Size = UDim2.new(0, 226, 0, 30)
+TargetButton.Text = "Mục tiêu: ĐẦU (Head)" styleButton(TargetButton, false)
+
+local AntiShakeButton = Instance.new("TextButton")
+AntiShakeButton.Parent = Container
+AntiShakeButton.Position = UDim2.new(0.08, 0, 0, 296)
+AntiShakeButton.Size = UDim2.new(0, 226, 0, 30)
+AntiShakeButton.Text = "Chống rung lắc: OFF" styleButton(AntiShakeButton, true)
+
+local LineStyle2 = Instance.new("Frame") LineStyle2.Parent = Container LineStyle2.BackgroundColor3 = Color3.fromRGB(35, 35, 45) LineStyle2.Position = UDim2.new(0.05, 0, 0, 342) LineStyle2.Size = UDim2.new(0.9, 0, 0, 1) LineStyle2.BorderSizePixel = 0
+
+createSubLabel("Hệ thống định vị (Radar)", 355)
+local ESPButton = Instance.new("TextButton")
+ESPButton.Parent = Container
+ESPButton.Position = UDim2.new(0.08, 0, 0, 375)
+ESPButton.Size = UDim2.new(0, 226, 0, 30)
+ESPButton.Text = "ESP Định vị + Tracer: OFF" styleButton(ESPButton, true)
+
+-- NÚT ĐÓNG/MỞ TOÀN BỘ MENU
+local ToggleButton = Instance.new("TextButton")
+ToggleButton.Parent = testGui ToggleButton.BackgroundColor3 = Color3.fromRGB(28, 28, 36) ToggleButton.Position = UDim2.new(0, 15, 0, 15) ToggleButton.Size = UDim2.new(0, 75, 0, 28) ToggleButton.Font = Enum.Font.GothamBold ToggleButton.Text = "Đóng/Mở" ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255) ToggleButton.TextSize = 10 ToggleButton.Active = true ToggleButton.Draggable = true 
+local ToggleCorner = Instance.new("UICorner") ToggleCorner.CornerRadius = UDim.new(0, 6) ToggleCorner.Parent = ToggleButton
+local ToggleStroke = Instance.new("UIStroke") ToggleStroke.Parent = ToggleButton ToggleStroke.Color = Color3.fromRGB(255, 45, 85) ToggleStroke.Thickness = 1 ToggleStroke.Transparency = 0.5
+
+local dragCheck = false
+ToggleButton.MouseButton1Down:Connect(function() dragCheck = false end)
+ToggleButton.MouseButton1Up:Connect(function() if not dragCheck then MainFrame.Visible = not MainFrame.Visible end end)
+ToggleButton.Changed:Connect(function(prop) if prop == "Position" then dragCheck = true end end)
+
+-- ==========================================
+-- HỆ THỐNG XỬ LÝ LOGIC GAME
+-- ==========================================
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local RunService = game:GetService("RunService")
+local Camera = workspace.CurrentCamera
+
+local flying, flySpeed, flyConnection, bGyro, bVelocity = false, 50, nil, nil, nil
+local aimbotActive, checkWallActive, antiShakeActive, targetMode = false, false, false, "Head"
+local espActive, espDrawings = false, {}
+
+FOVInput.FocusLost:Connect(function() local num = tonumber(FOVInput.Text) if num then fovRadius = num PovCircle.Size = UDim2.new(0, fovRadius * 2, 0, fovRadius * 2) PovCircle.Position = UDim2.new(0.5, -fovRadius, 0.5, -fovRadius) else FOVInput.Text = tostring(fovRadius) end end)
+SpeedInput.FocusLost:Connect(function() local num = tonumber(SpeedInput.Text) if num then flySpeed = num else SpeedInput.Text = tostring(flySpeed) end end)
+
+-- LOGIC FLY
+local function startFlying()
+    local character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+    local rootPart = character:WaitForChild("HumanoidRootPart", 5) local humanoid = character:WaitForChild("Humanoid", 5) if not rootPart or not humanoid then return end
+    bGyro = Instance.new("BodyGyro") bGyro.P = 9e4 bGyro.maxTorque = Vector3.new(9e5, 9e5, 9e5) bGyro.cframe = rootPart.CFrame bGyro.Parent = rootPart
+    bVelocity = Instance.new("BodyVelocity") bVelocity.velocity = Vector3.new(0, 0, 0) bVelocity.maxForce = Vector3.new(9e5, 9e5, 9e5) bVelocity.Parent = rootPart
+    humanoid.PlatformStand = true
+    flyConnection = RunService.RenderStepped:Connect(function()
+        if not flying or not rootPart or not bVelocity or not bGyro then return end bGyro.cframe = Camera.CFrame
+        if humanoid.MoveDirection.Magnitude > 0 then bVelocity.velocity = Camera.CFrame.LookVector * (tonumber(SpeedInput.Text) or flySpeed) else bVelocity.velocity = Vector3.new(0, 0, 0) end
+    end)
+end
+local function stopFlying() flying = false if flyConnection then flyConnection:Disconnect() flyConnection = nil end if bGyro then bGyro:Destroy() bGyro = nil end if bVelocity then bVelocity:Destroy() bVelocity = nil end local character = LocalPlayer.Character if character and character:FindFirstChildOfClass("Humanoid") then character:FindFirstChildOfClass("Humanoid").PlatformStand = false end end
+
+FlyButton.Activated:Connect(function()
+    flying = not flying
+    if flying then FlyButton.Text = "Kích hoạt Bay: BẬT" FlyButton.BackgroundColor3 = Color3.fromRGB(24, 38, 30) FlyButton:FindFirstChildOfClass("UIStroke").Color = Color3.fromRGB(0, 255, 100) startFlying()
+    else FlyButton.Text = "Kích hoạt Bay: OFF" FlyButton.BackgroundColor3 = Color3.fromRGB(36, 24, 30) FlyButton:FindFirstChildOfClass("UIStroke").Color = Color3.fromRGB(255, 50, 50) stopFlying() end
+end)
+
+-- LOGIC AIMBOT
+local function isVisible(targetPart)
+    local character = LocalPlayer.Character if not character then return false end
+    local raycastParams = RaycastParams.new() raycastParams.FilterDescendantsInstances = {character, testGui} raycastParams.FilterType = Enum.RaycastFilterType.Exclude
+    local raycastResult = workspace:Raycast(Camera.CFrame.Position, (targetPart.Position - Camera.CFrame.Position).Unit * (targetPart.Position - Camera.CFrame.Position).Magnitude, raycastParams)
+    return raycastResult == nil or raycastResult.Instance:IsDescendantOf(targetPart.Parent)
+end
+
+local function getClosestPlayerInFOV()
+    local closestPlayer, shortestDistance = nil, math.huge
+    local screenCenter = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2)
+    for _, player in ipairs(Players:GetPlayers()) do
+        if player ~= LocalPlayer and player.Character and player.Character:FindFirstChildOfClass("Humanoid") and player.Character.Humanoid.Health > 0 then
+            local targetPart = player.Character:FindFirstChild(targetMode) or player.Character:FindFirstChild("HumanoidRootPart") or player.Character:FindFirstChild("UpperTorso")
+            if targetPart and (not checkWallActive or isVisible(targetPart)) then
+                local screenPos, onScreen = Camera:WorldToViewportPoint(targetPart.Position)
+                if onScreen then
+                    local distance = (Vector2.new(screenPos.X, screenPos.Y) - screenCenter).Magnitude
+                    if distance < fovRadius and distance < shortestDistance then closestPlayer = player shortestDistance = distance end
+                end
+            end
+        end
+    end
+    return closestPlayer
+end
+
+-- ==========================================
+-- SỬA ĐỔI TOÀN DIỆN: ĐO TẤT CẢ NGƯỜI XUNG QUANH KHÔNG SỢ LỖI
+-- ==========================================
+local function cleanESP()
+    for _, d in pairs(espDrawings) do
+        pcall(function() d:Remove() end)
+    end
+    espDrawings = {}
+end
+
+local function updateESP()
+    cleanESP()
+    if not espActive then return end
+    
+    -- Lấy kích thước màn hình động trực tiếp từ Camera góc nhìn thực tế
+    local screenSize = Camera.ViewportSize
+    local screenWidthCenter = screenSize.X / 2
+    local screenHeightBottom = screenSize.Y
+    
+    for _, player in ipairs(Players:GetPlayers()) do
+        if player ~= LocalPlayer and player.Character and player.Character:FindFirstChildOfClass("Humanoid") and player.Character.Humanoid.Health > 0 then
+            
+            local char = player.Character
+            -- Tìm bộ phận làm mốc trung tâm (chấp nhận mọi loại tên body R6/R15)
+            local root = char:FindFirstChild("HumanoidRootPart") or char:FindFirstChild("UpperTorso") or char:FindFirstChild("Torso")
+            
+            if root then
+                -- Lấy tọa độ Đỉnh Đầu và Đáy Chân thực tế bằng cách cộng trừ Vector3 khoảng cách toàn diện
+                local topWorld = root.Position + Vector3.new(0, 3.2, 0)
+                local bottomWorld = root.Position - Vector3.new(0, 3.8, 0)
+                
+                local topPos, topOnScreen = Camera:WorldToViewportPoint(topWorld)
+                local bottomPos, bottomOnScreen = Camera:WorldToViewportPoint(bottomWorld)
+                
+                -- Chỉ cần mục tiêu nằm trong tầm nhìn mắt người chơi
+                if topOnScreen or bottomOnScreen then
+                    local height = math.abs(topPos.Y - bottomPos.Y)
+                    local width = height * 0.65 -- Tỉ lệ khung hình chuẩn
+                    
+                    local espColor = Color3.fromRGB(0, 255, 150) -- Màu xanh dạ quang
+                    
+                    -- 1. VẼ KHUNG BOX BAO QUANH NGƯỜI
+                    local box = Drawing.new("Square")
+                    box.Visible = true
+                    box.Color = espColor
+                    box.Thickness = 1.5
+                    box.Transparency = 1
+                    box.Filled = false
+                    box.Size = Vector2.new(width, height)
+                    box.Position = Vector2.new(topPos.X - (width / 2), topPos.Y)
+                    table.insert(espDrawings, box)
+                    
+                    -- 2. VẼ MŨI TÊN (TRACER LINE) CHỈ THẲNG VÀO BOX TRÊN MÀN HÌNH
+                    local line = Drawing.new("Line")
+                    line.Visible = true
+                    line.Color = espColor
+                    line.Thickness = 1.2
+                    line.Transparency = 0.65
+                    line.From = Vector2.new(screenWidthCenter, screenHeightBottom)
+                    line.To = Vector2.new(bottomPos.X, bottomPos.Y)
+                    table.insert(espDrawings, line)
+                end
+            end
+        end
+    end
+end
+
+-- VÒNG LẶP HỆ THỐNG GẮN VÀO RENDERSTEPPED
+RunService.RenderStepped:Connect(function()
+    updateESP()
+    if aimbotActive then
+        local targetPlayer = getClosestPlayerInFOV()
+        if targetPlayer and targetPlayer.Character then
+            local targetPart = targetPlayer.Character:FindFirstChild(targetMode) or targetPlayer.Character:FindFirstChild("HumanoidRootPart") or targetPlayer.Character:FindFirstChild("UpperTorso")
+            if targetPart then
+                local targetPosition = targetPart.Position
+                if antiShakeActive then
+                    Camera.CFrame = CFrame.new(Camera.CFrame.Position, Camera.CFrame.Position + Camera.CFrame.LookVector:Lerp((targetPosition - Camera.CFrame.Position).Unit, 0.25))
+                else
+                    Camera.CFrame = CFrame.new(Camera.CFrame.Position, targetPosition)
+                end
+            end
+        end
+    end
+end)
+
+-- SỰ KIỆN NÚT BẤM
+AimbotButton.Activated:Connect(function() aimbotActive = not aimbotActive if aimbotActive then AimbotButton.Text = "Aimbot: ĐANG BẬT" AimbotButton.BackgroundColor3 = Color3.fromRGB(24, 38, 30) AimbotButton:FindFirstChildOfClass("UIStroke").Color = Color3.fromRGB(0, 255, 100) PovCircle.Visible = true else AimbotButton.Text = "Aimbot: TẮT" AimbotButton.BackgroundColor3 = Color3.fromRGB(36, 24, 30) AimbotButton:FindFirstChildOfClass("UIStroke").Color = Color3.fromRGB(255, 50, 50) PovCircle.Visible = false end end)
+CheckWallButton.Activated:Connect(function() checkWallActive = not checkWallActive if checkWallActive then CheckWallButton.Text = "Kiểm tra tường: BẬT" CheckWallButton.BackgroundColor3 = Color3.fromRGB(24, 38, 30) CheckWallButton:FindFirstChildOfClass("UIStroke").Color = Color3.fromRGB(0, 255, 100) else CheckWallButton.Text = "Kiểm tra tường: OFF" CheckWallButton.BackgroundColor3 = Color3.fromRGB(36, 24, 30) CheckWallButton:FindFirstChildOfClass("UIStroke").Color = Color3.fromRGB(255, 50, 50) end end)
+AntiShakeButton.Activated:Connect(function() antiShakeActive = not antiShakeActive if antiShakeActive then AntiShakeButton.Text = "Chống rung lắc: BẬT" AntiShakeButton.BackgroundColor3 = Color3.fromRGB(24, 38, 30) AntiShakeButton:FindFirstChildOfClass("UIStroke").Color = Color3.fromRGB(0, 255, 100) else AntiShakeButton.Text = "Chống rung lắc: OFF" AntiShakeButton.BackgroundColor3 = Color3.fromRGB(36, 24, 30) AntiShakeButton:FindFirstChildOfClass("UIStroke").Color = Color3.fromRGB(255, 50, 50) end end)
+
+ESPButton.Activated:Connect(function() 
+    espActive = not espActive 
+    if espActive then 
+        ESPButton.Text = "ESP Định vị + Tracer: BẬT" 
+        ESPButton.BackgroundColor3 = Color3.fromRGB(24, 38, 30) 
+        ESPButton:FindFirstChildOfClass("UIStroke").Color = Color3.fromRGB(0, 255, 100) 
+    else 
+        ESPButton.Text = "ESP Định vị + Tracer: OFF" 
+        ESPButton.BackgroundColor3 = Color3.fromRGB(36, 24, 30) 
+        ESPButton:FindFirstChildOfClass("UIStroke").Color = Color3.fromRGB(255, 50, 50) 
+        cleanESP()
+    end 
+end)
+
+TargetButton.Activated:Connect(function() if targetMode == "Head" then targetMode = "HumanoidRootPart" TargetButton.Text = "Mục tiêu: THÂN (Body)" TargetButton.BackgroundColor3 = Color3.fromRGB(32, 24, 36) TargetButton:FindFirstChildOfClass("UIStroke").Color = Color3.fromRGB(200, 0, 255) else targetMode = "Head" TargetButton.Text = "Mục tiêu: ĐẦU (Head)" TargetButton.BackgroundColor3 = Color3.fromRGB(24, 32, 36) TargetButton:FindFirstChildOfClass("UIStroke").Color = Color3.fromRGB(0, 180, 255) end end)
+LocalPlayer.CharacterAdded:Connect(function() stopFlying() FlyButton.Text = "Kích hoạt Bay: OFF" FlyButton.BackgroundColor3 = Color3.fromRGB(36, 24, 30) FlyButton:FindFirstChildOfClass("UIStroke").Color = Color3.fromRGB(255, 50, 50) cleanESP() end)
